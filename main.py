@@ -21,6 +21,9 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    # Self-check: read the file back and prove it holds exactly the roast.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == text, "entry.txt does not match the roast"
 
 
 if __name__ == "__main__":
